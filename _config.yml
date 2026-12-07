@@ -12,7 +12,7 @@ github_username: pragyanhazarika
 linkedin_username: pragyanhazarika
 
 # Layouts live in _layouts/ (no external theme). The window look comes from
-# system.css (MIT), vendored and trimmed in assets/vendor/system-css/.
+# system.css (MIT), vendored and trimmed in assets/system-css/.
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

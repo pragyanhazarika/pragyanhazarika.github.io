@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+  {%- include head.html -%}
+  <body>
+    {%- include menubar.html -%}
+    <main class="desktop">
+      {{ content }}
+    </main>
+    <footer class="desktop-footer">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a> ·
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a> ·
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </footer>
+  </body>
+</html>

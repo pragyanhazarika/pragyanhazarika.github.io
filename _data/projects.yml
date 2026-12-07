@@ -1,0 +1,7 @@
+# Shown in the Projects window on the home page. url is optional.
+- name: Assamese Lipi
+  url: /app-lipi/
+  blurb: An iOS app I wrote in SwiftUI to help my kid learn Assamese.
+
+- name: Home server
+  blurb: A Raspberry Pi running Home Assistant and Zigbee2MQTT in Docker.

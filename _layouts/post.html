@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="window">
+  {%- include title-bar.html title=page.title close="/" -%}
+  <div class="details-bar">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
+    {%- if page.categories.size > 0 %}<span>{{ page.categories | join: ", " }}</span>{% endif %}
+  </div>
+  <div class="window-pane prose">
+    {{ content }}
+  </div>
+</article>

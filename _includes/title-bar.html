@@ -1,0 +1,13 @@
+{%- comment -%}
+  Window title bar. Params: title (required), close (optional URL; the close box links there).
+{%- endcomment -%}
+<div class="title-bar">
+  {%- if include.close %}
+  <a class="close-box" href="{{ include.close | relative_url }}" aria-label="Close, back to home"></a>
+  {%- else %}
+  <span class="close-box" aria-hidden="true"></span>
+  {%- endif %}
+  <h1 class="title">{{ include.title }}</h1>
+  <span class="close-box hidden" aria-hidden="true"></span>
+</div>
+<div class="separator"></div>

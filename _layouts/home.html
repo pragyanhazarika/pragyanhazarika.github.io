@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<section class="window">
+  {%- include title-bar.html title="Read Me" -%}
+  <div class="window-pane prose">
+    {{ content }}
+  </div>
+</section>
+
+<div class="window-row">
+  <section class="window" id="projects">
+    {%- include title-bar.html title="Projects" -%}
+    <div class="details-bar"><span>{{ site.data.projects.size }} items</span></div>
+    <ul class="window-pane file-list">
+      {%- for p in site.data.projects %}
+      <li>
+        {%- if p.url %}<a href="{{ p.url | relative_url }}"><b>{{ p.name }}</b></a>{% else %}<b>{{ p.name }}</b>{% endif %}
+        <span>{{ p.blurb }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="window" id="posts">
+    {%- include title-bar.html title="Posts" -%}
+    <div class="details-bar"><span>{{ site.posts.size }} items</span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+    <ul class="window-pane file-list">
+      {%- for post in site.posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}"><b>{{ post.title }}</b></a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

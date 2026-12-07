@@ -1,0 +1,16 @@
+# Local preview of the site: `docker compose up`, then open http://localhost:4000
+# Gems install into ./vendor/bundle (git-ignored), so nothing is installed outside this folder.
+services:
+  jekyll:
+    image: ruby:3.3
+    working_dir: /site
+    volumes:
+      - .:/site
+    environment:
+      BUNDLE_PATH: vendor/bundle
+    ports:
+      - "4000:4000"   # site
+      - "35729:35729" # live reload
+    command: >
+      bash -c "bundle install &&
+               bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling"
